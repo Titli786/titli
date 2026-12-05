@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Titli SEO & marketing check</title>
+<style>
+  :root { --wine:#7a3346; --rose:#c9506d; --ink:#3a2a2f; --muted:#86717a; --line:#efdde1; --ok:#2f8a57; --warn:#c07a12; --bad:#c23b4b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: #fffaf8; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { color: var(--wine); font-family: Georgia, serif; margin: 0 0 4px; }
+  h2 { color: var(--wine); font-family: Georgia, serif; margin: 28px 0 8px; font-size: 1.35rem; }
+  .top { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 16px 0; }
+  .score { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 700 1.8rem system-ui; color: #fff; flex: none; }
+  ul { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  li { padding: 10px 14px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; }
+  li:first-child { border-top: 0; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
+  .ok .dot { background: var(--ok); } .warn .dot { background: var(--warn); } .bad .dot { background: var(--bad); }
+  small { color: var(--muted); }
+  a { color: var(--rose); }
+  .tools a { display: inline-block; margin: 4px 8px 4px 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; }
+  .filter { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SEO & marketing check</h1>
+  <p><small>Checks the live site's data. After you save changes in the <a href="/admin/">admin panel</a>, wait about 2 minutes for the site to update, then reload this page.</small></p>
+  <div class="top" id="top">Checking...</div>
+  <label class="filter"><input type="checkbox" id="onlyIssues" checked> Show only things to fix</label>
+  <div id="out"></div>
+  <h2>Free tools to test the site</h2>
+  <p class="tools" id="tools"></p>
+</main>
+<script>
+(async () => {
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const get = (f, d) => fetch(`/data/${f}.json`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : d)).catch(() => d);
+  const [S, C, P, SEO, M, R] = await Promise.all([get("store", {}), get("categories", { categories: [] }), get("products", []), get("seo", {}), get("marketing", {}), get("reviews", [])]);
+  const sections = {};
+  let pts = 0, max = 0;
+  const add = (sec, level, text, link) => {
+    (sections[sec] = sections[sec] || []).push({ level, text, link });
+    const w = { ok: 1, warn: 0.5, bad: 0 }[level];
+    max += 1; pts += w;
+  };
+  const edit = (path) => `/admin/#/collections/${path}`;
+  const len = (s) => String(s || "").trim().length;
+
+  // Store basics
+  const wa = String(S.whatsapp || "");
+  add("Store basics", /^92\d{10}$/.test(wa) && wa !== "923000000000" ? "ok" : "bad", /^92\d{10}$/.test(wa) && wa !== "923000000000" ? "WhatsApp number is set." : "WhatsApp number is still the sample number. Orders will not reach you.", edit("settings/entries/store"));
+  add("Store basics", S.instagram || S.facebook ? "ok" : "warn", S.instagram || S.facebook ? "Social links are added." : "Add your Instagram or Facebook link so customers trust the shop.", edit("settings/entries/store"));
+  add("Store basics", S.email ? "ok" : "warn", S.email ? "Email is added." : "Add a contact email.", edit("settings/entries/store"));
+
+  // SEO settings
+  const t = SEO.homeTitle || SEO.siteTitle, d = SEO.homeDescription || SEO.siteDescription;
+  add("Google (SEO) settings", len(t) >= 30 && len(t) <= 65 ? "ok" : "warn", `Home page title is ${len(t)} letters ${len(t) >= 30 && len(t) <= 65 ? "(good)" : "(best is 30 to 60)"}: “${esc(t)}”`, edit("settings/entries/seo"));
+  add("Google (SEO) settings", len(d) >= 70 && len(d) <= 165 ? "ok" : "warn", `Home page description is ${len(d)} letters ${len(d) >= 70 && len(d) <= 165 ? "(good)" : "(best is 70 to 160)"}.`, edit("settings/entries/seo"));
+  add("Google (SEO) settings", SEO.shareImage ? "ok" : "warn", SEO.shareImage ? "Share picture is set (shown on WhatsApp and Facebook links)." : "Add a share picture for WhatsApp and Facebook links.", edit("settings/entries/seo"));
+  const siteUrl = String(SEO.siteUrl || "").replace(/\/+$/, "");
+  add("Google (SEO) settings", siteUrl === location.origin ? "ok" : "warn", siteUrl === location.origin ? "Website address matches this site." : `Website address in SEO settings is ${esc(siteUrl || "empty")}, but this site is ${esc(location.origin)}. Update it if you moved to a new domain.`, edit("settings/entries/seo"));
+  const sm = await fetch("/sitemap.xml", { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const smCount = (sm.match(/<loc>/g) || []).length;
+  add("Google (SEO) settings", smCount ? "ok" : "bad", smCount ? `Sitemap has ${smCount} pages: <a href="/sitemap.xml" target="_blank">sitemap.xml</a>. Submit it in Google Search Console.` : "Sitemap is missing.");
+
+  // Marketing
+  add("Ads & tracking", M.metaPixel ? "ok" : "warn", M.metaPixel ? `Meta Pixel is on (${esc(M.metaPixel)}).` : "Meta Pixel is not set. Add it to track Facebook and Instagram ads.", edit("settings/entries/marketing"));
+  add("Ads & tracking", M.ga4 ? "ok" : "warn", M.ga4 ? `Google Analytics is on (${esc(M.ga4)}).` : "Google Analytics is not set.", edit("settings/entries/marketing"));
+  add("Ads & tracking", M.ads ? (M.adsLabel ? "ok" : "warn") : "warn", M.ads ? (M.adsLabel ? "Google Ads tag and order conversion are on." : "Google Ads tag is on. Add the conversion label to count orders.") : "Google Ads tag is not set.", edit("settings/entries/marketing"));
+  add("Ads & tracking", M.gVerify ? "ok" : "warn", M.gVerify ? "Google Search Console verification is added." : "Add the Google Search Console code so Google lists your products faster.", edit("settings/entries/marketing"));
+
+  // Categories
+  for (const c of C.categories || []) {
+    const n = P.filter((p) => p.category === c.slug).length;
+    const issues = [];
+    if (!c.image) issues.push("no tile photo");
+    if (!n) issues.push("no products");
+    add("Categories", issues.length ? "warn" : "ok", `<b>${esc(c.name)}</b>: ${issues.length ? issues.join(", ") : `${n} products, photo set`}`, edit("settings/entries/categories"));
+  }
+
+  // Products
+  const titles = {};
+  P.forEach((p) => (titles[p.title] = (titles[p.title] || 0) + 1));
+  for (const p of P) {
+    const bad = [], warn = [];
+    const imgs = (p.images || []).length;
+    if (!imgs) bad.push("no photo");
+    else if (imgs < 2) warn.push("only 1 photo (2 or more sell better)");
+    if (len(p.description) < 60) warn.push(`short description (${len(p.description)} letters, aim for 100+)`);
+    if (len(p.seoTitle || p.title + (SEO.titleSuffix ?? "")) > 65) warn.push("Google title over 60 letters");
+    if (p.seoDescription && (len(p.seoDescription) < 70 || len(p.seoDescription) > 165)) warn.push("Google description should be 70 to 160 letters");
+    if (!(p.price > 0)) bad.push("no price");
+    if (p.salePrice > 0 && p.salePrice >= p.price) warn.push("sale price is not lower than price");
+    if (!(p.sizes || []).length) warn.push("no sizes");
+    if (titles[p.title] > 1) warn.push("same name as another product");
+    if (/^\s*$/.test(p.fabric || "")) warn.push("no fabric");
+    const level = bad.length ? "bad" : warn.length ? "warn" : "ok";
+    add("Products", level, `<b>${esc(p.title)}</b>: ${[...bad, ...warn].join(", ") || "looks good"} <small><a href="/p/${encodeURIComponent(p.slug)}/" target="_blank">view</a></small>`, edit(`products/entries/${encodeURIComponent(p.slug)}`));
+  }
+
+  // Reviews
+  const reviewed = new Set(R.map((r) => r.product));
+  add("Reviews", R.length ? "ok" : "warn", R.length ? `${R.length} approved reviews on ${reviewed.size} products. Stars show in Google results.` : "No approved reviews yet. Ask happy customers to leave one on the product page.", edit("reviews"));
+
+  // Draw
+  const score = max ? Math.round((pts / max) * 100) : 0;
+  const col = score >= 80 ? "var(--ok)" : score >= 55 ? "var(--warn)" : "var(--bad)";
+  const counts = Object.values(sections).flat().reduce((o, i) => ((o[i.level] = (o[i.level] || 0) + 1), o), {});
+  document.getElementById("top").innerHTML = `<div class="score" style="background:${col}">${score}</div><div><b>Score ${score} out of 100</b><br><small>${counts.bad || 0} to fix now · ${counts.warn || 0} to improve · ${counts.ok || 0} good</small></div>`;
+  const draw = () => {
+    const only = document.getElementById("onlyIssues").checked;
+    document.getElementById("out").innerHTML = Object.entries(sections).map(([sec, items]) => {
+      const shown = only ? items.filter((i) => i.level !== "ok") : items;
+      return `<h2>${sec}</h2>${shown.length ? `<ul>${shown.map((i) => `<li class="${i.level}"><span class="dot"></span><span>${i.text}${i.link ? ` <small><a href="${i.link}">fix in admin</a></small>` : ""}</span></li>`).join("")}</ul>` : `<ul><li class="ok"><span class="dot"></span><span>All good here.</span></li></ul>`}`;
+    }).join("");
+  };
+  document.getElementById("onlyIssues").onchange = draw;
+  draw();
+
+  const u = encodeURIComponent(location.origin + "/");
+  const firstP = P[0] ? encodeURIComponent(`${location.origin}/p/${P[0].slug}/`) : u;
+  document.getElementById("tools").innerHTML = [
+    [`https://pagespeed.web.dev/analysis?url=${u}`, "Google PageSpeed (speed & SEO score)"],
+    [`https://search.google.com/test/rich-results?url=${firstP}`, "Google Rich Results (product stars & price)"],
+    ["https://search.google.com/search-console", "Google Search Console"],
+    [`https://developers.facebook.com/tools/debug/?q=${u}`, "Facebook share preview"],
+    ["https://business.facebook.com/events_manager2", "Meta Events Manager (Pixel)"],
+    ["https://analytics.google.com/", "Google Analytics"],
+  ].map(([h, l]) => `<a href="${h}" target="_blank" rel="noopener">${l}</a>`).join("");
+})();
+</script>
+</body>
+</html>

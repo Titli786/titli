@@ -55,6 +55,30 @@ collections:
       - { name: bestSeller, label: Show in Best Sellers, widget: boolean, default: false }
       - { name: inStock, label: In stock, widget: boolean, default: true }
       - { name: date, label: Date added, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: seoTitle, label: "Google title (optional, up to 60 letters)", widget: string, required: false, hint: "Leave empty to use the product name." }
+      - { name: seoDescription, label: "Google description (optional, 70 to 160 letters)", widget: text, required: false, hint: "Leave empty to use the start of the description." }
+
+  - name: reviews
+    label: Reviews
+    label_singular: Review
+    folder: content/reviews
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{product}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: name
+    summary: "{{approved}} · {{rating}}★ · {{name}} · {{product}}"
+    sortable_fields: [date, rating, approved]
+    description: "Reviews from customers arrive here as not approved. Open one, switch on Approved and save to show it on the site. Delete spam."
+    fields:
+      - { name: approved, label: "Approved (show on the website)", widget: boolean, default: false }
+      - { name: product, label: Product, widget: relation, collection: products, value_field: "{{slug}}", search_fields: [title], display_fields: [title] }
+      - { name: rating, label: "Stars (1 to 5)", widget: number, value_type: int, min: 1, max: 5, default: 5 }
+      - { name: name, label: Customer name, widget: string }
+      - { name: city, label: City, widget: string, required: false }
+      - { name: text, label: Review, widget: text }
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
 
   - name: settings
     label: Store settings
@@ -112,4 +136,42 @@ collections:
               - { name: color, label: Tile colour, widget: string }
               - { name: image, label: Tile photo, widget: image, required: false }
               - { name: styles, label: Styles shown as filters, widget: list }
+              - { name: seoTitle, label: "Google title (optional)", widget: string, required: false }
+              - { name: seoDescription, label: "Google description (optional)", widget: text, required: false }
           - { name: fabrics, label: Fabrics shown as filters, widget: list }
+      - name: marketing
+        label: "Marketing & ads (Meta Pixel, Google, TikTok)"
+        file: content/settings/marketing.json
+        format: json
+        fields:
+          - { name: metaPixelId, label: "Meta (Facebook & Instagram) Pixel ID", widget: string, required: false, hint: "Numbers only, e.g. 1234567890123456. Find it in Meta Events Manager > Data sources." }
+          - { name: facebookDomainVerification, label: "Meta domain verification code", widget: string, required: false, hint: "Only the code inside content=\"...\" from Meta Business Settings > Brand safety > Domains." }
+          - { name: googleAnalyticsId, label: "Google Analytics 4 ID", widget: string, required: false, hint: "Starts with G-, e.g. G-ABC123XYZ." }
+          - { name: googleAdsId, label: "Google Ads tag ID", widget: string, required: false, hint: "Starts with AW-, e.g. AW-123456789." }
+          - { name: googleAdsConversionLabel, label: "Google Ads conversion label (for orders)", widget: string, required: false, hint: "The part after the slash in send_to AW-123456789/AbCdEf, e.g. AbCdEf." }
+          - { name: googleTagManagerId, label: "Google Tag Manager ID (optional)", widget: string, required: false, hint: "Starts with GTM-. Leave empty if you don't use Tag Manager." }
+          - { name: googleSiteVerification, label: "Google Search Console verification code", widget: string, required: false, hint: "Choose the HTML tag method and paste only the code inside content=\"...\"." }
+          - { name: bingSiteVerification, label: "Bing verification code", widget: string, required: false }
+          - { name: tiktokPixelId, label: "TikTok Pixel ID", widget: string, required: false }
+          - { name: pinterestVerification, label: "Pinterest verification code", widget: string, required: false }
+          - { name: customHeadCode, label: "Other tracking code (advanced)", widget: code, default_language: html, required: false, hint: "Paste any other script a service gives you. It is added to every page." }
+      - name: seo
+        label: "SEO (Google titles & descriptions)"
+        file: content/settings/seo.json
+        format: json
+        description: "Check your SEO at /admin/seo-check.html"
+        fields:
+          - { name: siteUrl, label: "Website address", widget: string, hint: "Change this when you connect your own domain, e.g. https://titli.pk" }
+          - { name: siteTitle, label: "Main Google title (up to 60 letters)", widget: string }
+          - { name: siteDescription, label: "Main Google description (70 to 160 letters)", widget: text }
+          - { name: titleSuffix, label: "Added after page titles", widget: string, default: " | Titli" }
+          - { name: keywords, label: "Keywords (comma separated)", widget: string, required: false }
+          - { name: shareImage, label: "Picture shown when the site is shared on WhatsApp or Facebook", widget: image, required: false }
+          - { name: homeTitle, label: "Home page title (optional)", widget: string, required: false }
+          - { name: homeDescription, label: "Home page description (optional)", widget: text, required: false }
+          - { name: shopTitle, label: "All products page title (optional)", widget: string, required: false }
+          - { name: shopDescription, label: "All products page description (optional)", widget: text, required: false }
+          - { name: sizeGuideTitle, label: "Size guide page title (optional)", widget: string, required: false }
+          - { name: sizeGuideDescription, label: "Size guide page description (optional)", widget: text, required: false }
+          - { name: faqTitle, label: "FAQ page title (optional)", widget: string, required: false }
+          - { name: faqDescription, label: "FAQ page description (optional)", widget: text, required: false }
