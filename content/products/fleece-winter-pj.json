@@ -16,7 +16,9 @@
     "Maroon",
     "Navy"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1768696082668-411638a55476?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Warm plush fleece top and trousers for cold winter nights.",
   "isNew": true,
   "bestSeller": false,

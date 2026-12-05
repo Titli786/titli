@@ -16,7 +16,9 @@
     "Skin",
     "Black"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1619043599502-b078bb23e34f?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Firm, smoothing control from bust to thigh. Breathable fabric for all-day wear.",
   "isNew": false,
   "bestSeller": true,

@@ -15,7 +15,10 @@
     "Skin",
     "Black"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1660070608101-ac8ac3382958?w=900&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1645455368729-295a10e82d89?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Full coverage with a high, smoothing waistband that stays in place.",
   "isNew": true,
   "bestSeller": false,

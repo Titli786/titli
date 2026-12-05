@@ -1,9 +1,9 @@
 {
-  "title": "Silicone Nipple Covers",
+  "title": "Satin Scrunchies (Set of 4)",
   "category": "accessories",
-  "style": "Nipple Covers",
-  "fabric": "Silicone",
-  "price": 600,
+  "style": "Scrunchies",
+  "fabric": "Satin",
+  "price": 650,
   "salePrice": 450,
   "sizes": [
     "One Size"
@@ -11,7 +11,9 @@
   "colors": [
     "Skin"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1630081757773-a87bffbdea5e?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Reusable, skin-tone covers for backless and strapless outfits.",
   "isNew": false,
   "bestSeller": false,

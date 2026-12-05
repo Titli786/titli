@@ -15,7 +15,10 @@
     "Red",
     "Maroon"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1620900128850-b12749d73093?w=900&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1769420290265-6359445daaa4?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "An embroidered lace bra and panty set made for wedding days, with a satin gift pouch.",
   "isNew": true,
   "bestSeller": false,

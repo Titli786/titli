@@ -15,7 +15,10 @@
     "Black",
     "Red"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1620228681518-5f0e3e29940d?w=900&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1620228800601-4723775ab061?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Delicate lace over push-up cups with underwire for lift and support.",
   "isNew": true,
   "bestSeller": false,

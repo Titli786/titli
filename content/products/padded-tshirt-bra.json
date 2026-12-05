@@ -17,7 +17,10 @@
     "Pink",
     "Black"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1568441556126-f36ae0900180?w=900&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1572358764342-612d02e2d2d2?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Smooth moulded cups that disappear under fitted clothes. Light padding for a natural shape.",
   "isNew": false,
   "bestSeller": true,

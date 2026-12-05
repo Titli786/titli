@@ -16,7 +16,9 @@
     "Skin",
     "White"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1660250072186-b67df304a234?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Easy one-hand clips, wire-free cups and soft cotton for new mothers.",
   "isNew": false,
   "bestSeller": false,

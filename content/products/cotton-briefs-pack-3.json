@@ -15,7 +15,9 @@
   "colors": [
     "Mixed"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1655151867987-7a0e99345d62?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Three soft cotton briefs with full coverage and a gentle waistband.",
   "isNew": false,
   "bestSeller": true,

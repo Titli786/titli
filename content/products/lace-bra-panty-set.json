@@ -16,7 +16,9 @@
     "Black",
     "Navy"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1599836641623-a596a2c44abc?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "A matching lace set with lightly padded cups and a soft lace brief.",
   "isNew": false,
   "bestSeller": true,

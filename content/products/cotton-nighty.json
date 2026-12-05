@@ -14,7 +14,9 @@
     "Blue Print",
     "Pink Print"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1768696082915-bdc6774f94c7?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "A long, loose cotton nighty with short sleeves for warm nights.",
   "isNew": false,
   "bestSeller": false,

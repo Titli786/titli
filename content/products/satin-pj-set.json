@@ -16,7 +16,9 @@
     "Teal",
     "Pink"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1768696083097-600943ad9d05?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "A smooth satin shirt and pyjama set with piping detail. Cool and soft against the skin.",
   "isNew": true,
   "bestSeller": true,

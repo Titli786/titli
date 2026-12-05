@@ -16,7 +16,9 @@
     "Grey",
     "Teal"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1595909315417-2edd382a56dc?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "Medium support, sweat-wicking stretch fabric and removable pads for workouts and walks.",
   "isNew": false,
   "bestSeller": false,

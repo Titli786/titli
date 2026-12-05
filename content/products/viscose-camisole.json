@@ -16,7 +16,10 @@
     "Black",
     "Skin"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1525171254930-643fc658b64e?w=900&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1594631773033-814817f000e8?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "A soft stretchy camisole with thin straps, perfect as a layer under kurtas.",
   "isNew": false,
   "bestSeller": false,

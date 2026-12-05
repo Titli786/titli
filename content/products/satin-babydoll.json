@@ -15,7 +15,9 @@
     "Red",
     "Champagne"
   ],
-  "images": [],
+  "images": [
+    "https://images.unsplash.com/photo-1584061606850-a57652a323a4?w=900&q=75&auto=format&fit=crop"
+  ],
   "description": "A flowing satin babydoll with lace trim and adjustable straps.",
   "isNew": false,
   "bestSeller": false,
