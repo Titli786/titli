@@ -1,24 +1,28 @@
 # Titli: innerwear store website
 
-A fast, simple shop website. No server or database, so it is hosted free on Cloudflare Pages.
+A fast shop website with an admin panel, hosted free on Cloudflare Pages.
 Customers add items to their bag and send the order to your WhatsApp. Payment is Cash on Delivery.
 
-## How to change things
+## Admin panel (add and edit products)
 
-Everything you normally need to edit is in **products.js**:
+Open **your-site-address/admin/** and sign in with GitHub. There you can:
 
-- `whatsapp`: your WhatsApp number, digits only, starting with 92 (e.g. 923001234567)
-- `deliveryFee` and `freeDeliveryOver`: delivery charges
-- `PRODUCTS`: your product list (name, category, price, sizes, colours, photo)
+- add, edit or delete products, with photos, sizes, colours, prices and sale prices
+- change your WhatsApp number, delivery charges, homepage banners and discount codes
+- edit category tiles, filter styles and policies
 
-To add photos: upload them into an `images` folder, then set `image: "images/your-photo.jpg"` on the product.
+Every change you save is stored in this GitHub repository, and the website updates by itself in about a minute.
 
-Edit files directly on github.com (open the file, click the pencil icon, then "Commit changes").
-The website updates by itself within a minute or two.
+## Cloudflare Pages settings
+
+- Build command: `node build.js`
+- Build output directory: `dist`
 
 ## Files
 
-- index.html: page layout and text
-- style.css: colours and design
-- products.js: store settings and products
-- app.js: bag and WhatsApp ordering
+- `index.html`, `style.css`, `app.js`: the website
+- `build.js`: joins all products into one list when Cloudflare builds the site
+- `admin/`: the admin panel (Sveltia CMS)
+- `content/products/`: one file per product
+- `content/settings/`: store details, banners, coupons, categories
+- `images/uploads/`: photos you upload in the admin panel
