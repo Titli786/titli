@@ -4,8 +4,8 @@ backend:
   repo: Titli786/titli
   branch: main
 
-site_url: /
-display_url: /
+site_url: https://titli-bg0.pages.dev
+display_url: https://titli-bg0.pages.dev
 media_folder: images/uploads
 public_folder: /images/uploads
 
