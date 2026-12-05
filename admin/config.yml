@@ -1,0 +1,115 @@
+# Titli admin panel settings (Sveltia CMS). Changes you save in the admin panel go straight to GitHub.
+backend:
+  name: github
+  repo: Titli786/titli
+  branch: main
+
+site_url: /
+display_url: /
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: content/products
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · Rs {{price}}"
+    sortable_fields: [title, price, date]
+    fields:
+      - { name: title, label: Product name, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - { label: Bras, value: bras }
+          - { label: Panties, value: panties }
+          - { label: Bra & Panty Sets, value: sets }
+          - { label: Nightwear, value: nightwear }
+          - { label: Lingerie, value: lingerie }
+          - { label: Shapewear, value: shapewear }
+          - { label: Camisoles & Tops, value: camisoles }
+          - { label: Activewear, value: activewear }
+          - { label: Maternity, value: maternity }
+          - { label: Bridal, value: bridal }
+          - { label: Accessories, value: accessories }
+      - { name: style, label: "Style (e.g. Padded, PJ Sets, Briefs)", widget: string, required: false }
+      - { name: fabric, label: "Fabric (e.g. Cotton, Lace, Satin)", widget: string, required: false }
+      - { name: price, label: Price (Rs), widget: number, value_type: int, min: 0 }
+      - { name: salePrice, label: "Sale price (Rs, 0 = no sale)", widget: number, value_type: int, min: 0, default: 0, required: false }
+      - { name: sizes, label: "Sizes (one per line, e.g. 34B or M)", widget: list, default: ["S", "M", "L"] }
+      - { name: colors, label: Colours, widget: list, default: ["Skin", "Black"] }
+      - name: images
+        label: Photos (first photo is the main one)
+        widget: list
+        required: false
+        field: { name: image, label: Photo, widget: image }
+      - { name: description, label: Description, widget: text }
+      - { name: isNew, label: Show in New Arrivals, widget: boolean, default: true }
+      - { name: bestSeller, label: Show in Best Sellers, widget: boolean, default: false }
+      - { name: inStock, label: In stock, widget: boolean, default: true }
+      - { name: date, label: Date added, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+
+  - name: settings
+    label: Store settings
+    editor: { preview: false }
+    files:
+      - name: store
+        label: Store details, delivery & banners
+        file: content/settings/store.json
+        format: json
+        fields:
+          - { name: name, label: Store name, widget: string }
+          - { name: whatsapp, label: "WhatsApp number (digits only, start with 92, e.g. 923001234567)", widget: string }
+          - { name: phone, label: Phone shown on site, widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: facebook, label: Facebook link, widget: string, required: false }
+          - { name: currency, label: Currency, widget: string, default: Rs }
+          - { name: deliveryFee, label: Delivery charge (Rs), widget: number, value_type: int }
+          - { name: freeDeliveryOver, label: "Free delivery over (Rs, 0 = never)", widget: number, value_type: int }
+          - { name: deliveryDays, label: Delivery time, widget: string }
+          - { name: announcement, label: Top announcement bar, widget: string, required: false }
+          - name: banners
+            label: Homepage banners
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: subtitle, label: Subtitle, widget: string, required: false }
+              - { name: button, label: Button text, widget: string, required: false }
+              - { name: link, label: "Button link (e.g. #shop/bras)", widget: string, required: false }
+              - { name: image, label: Banner photo, widget: image, required: false }
+              - { name: color, label: Background colour, widget: string, default: "#f8e6e9" }
+          - name: coupons
+            label: Discount codes
+            widget: list
+            required: false
+            fields:
+              - { name: code, label: Code, widget: string }
+              - { name: percent, label: Discount %, widget: number, value_type: int }
+              - { name: minOrder, label: Minimum order (Rs), widget: number, value_type: int, default: 0 }
+          - { name: shippingPolicy, label: Shipping policy, widget: text }
+          - { name: exchangePolicy, label: Exchange policy, widget: text }
+          - { name: privacyPolicy, label: Privacy policy, widget: text }
+      - name: categories
+        label: Categories & fabrics
+        file: content/settings/categories.json
+        format: json
+        fields:
+          - name: categories
+            label: Categories
+            widget: list
+            allow_add: false
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: slug, label: Code (do not change), widget: string }
+              - { name: color, label: Tile colour, widget: string }
+              - { name: image, label: Tile photo, widget: image, required: false }
+              - { name: styles, label: Styles shown as filters, widget: list }
+          - { name: fabrics, label: Fabrics shown as filters, widget: list }
