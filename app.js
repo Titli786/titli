@@ -5,11 +5,12 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-  let S, CATS, FABRICS, P;
+  let S, CATS, FABRICS, P, SEO = {}, REV = [];
   try {
     const get = (f) => fetch(`/data/${f}.json`, { cache: "no-cache" }).then((r) => r.json());
-    const [store, cats, products] = await Promise.all([get("store"), get("categories"), get("products")]);
-    S = store; CATS = cats.categories || []; FABRICS = cats.fabrics || []; P = products || [];
+    const opt = (f, d) => get(f).catch(() => d);
+    const [store, cats, products, seo, reviews] = await Promise.all([get("store"), get("categories"), get("products"), opt("seo", {}), opt("reviews", [])]);
+    S = store; CATS = cats.categories || []; FABRICS = cats.fabrics || []; P = products || []; SEO = seo || {}; REV = Array.isArray(reviews) ? reviews : [];
   } catch (e) {
     $("#view").innerHTML = `<p class="loading">Sorry, the shop could not load. Please refresh the page.</p>`;
     return;
@@ -23,6 +24,54 @@
   const catOf = (slug) => CATS.find((c) => c.slug === slug);
   const waLink = (text) => `https://wa.me/${String(S.whatsapp || "").replace(/\D/g, "")}${text ? "?text=" + encodeURIComponent(text) : ""}`;
 
+  // ---------- Ads & analytics (Meta Pixel, Google, TikTok are added by build.js when set in the admin panel) ----------
+  function track(ev, data = {}) {
+    try {
+      const fb = { view: "ViewContent", add: "AddToCart", checkout: "InitiateCheckout", order: "Purchase", search: "Search", wish: "AddToWishlist" }[ev];
+      const ga = { view: "view_item", add: "add_to_cart", checkout: "begin_checkout", order: "purchase", search: "search", wish: "add_to_wishlist" }[ev];
+      const value = Number(data.value || 0);
+      if (window.fbq && fb) window.fbq("track", fb, { content_ids: data.ids || [], content_type: "product", value, currency: "PKR", ...(data.q ? { search_string: data.q } : {}) });
+      if (window.gtag && ga) window.gtag("event", ga, { currency: "PKR", value, items: (data.ids || []).map((id) => ({ item_id: id })), ...(data.q ? { search_term: data.q } : {}) });
+      if (ev === "order" && window.gtag && window.TITLI_ADS_CONVERSION) window.gtag("event", "conversion", { send_to: window.TITLI_ADS_CONVERSION, value, currency: "PKR" });
+      if (window.ttq) { const tt = { view: "ViewContent", add: "AddToCart", checkout: "InitiateCheckout", order: "PlaceAnOrder", search: "Search", wish: "AddToWishlist" }[ev]; if (tt) window.ttq.track(tt, { value, currency: "PKR", contents: (data.ids || []).map((id) => ({ content_id: id })) }); }
+    } catch {}
+  }
+  function pageView() {
+    try { if (window.fbq) window.fbq("track", "PageView"); if (window.gtag) window.gtag("event", "page_view", { page_location: location.href, page_title: document.title }); if (window.ttq) window.ttq.page(); } catch {}
+  }
+
+  // ---------- SEO: page title & description for each page ----------
+  const suffix = SEO.titleSuffix ?? ` | ${S.name}`;
+  const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; };
+  function setMeta(title, desc) {
+    document.title = title;
+    let m = document.querySelector('meta[name="description"]');
+    if (!m) { m = document.createElement("meta"); m.name = "description"; document.head.appendChild(m); }
+    m.content = desc || SEO.siteDescription || "";
+  }
+  function metaFor(a, b, c, d) {
+    const def = SEO.siteTitle || `${S.name} | Bras, Panties, Nightwear & Lingerie in Pakistan`;
+    if (!a) return [SEO.homeTitle || def, SEO.homeDescription];
+    if (a === "p") { const p = P.find((x) => x.slug === b); return p ? [p.seoTitle || p.title + suffix, p.seoDescription || clip(p.description, 158)] : [def]; }
+    if (a === "shop") {
+      const cat = catOf(b);
+      if (cat) return [cat.seoTitle || cat.name + suffix, cat.seoDescription];
+      const names = { new: "New arrivals", best: "Best sellers", sale: "Sale" };
+      if (c === "q") return [`Search: ${d}${suffix}`];
+      return [names[b] ? names[b] + suffix : SEO.shopTitle || "All products" + suffix, SEO.shopDescription];
+    }
+    if (a === "size-guide") return [SEO.sizeGuideTitle || "Size guide & bra size calculator" + suffix, SEO.sizeGuideDescription];
+    if (a === "faq") return [SEO.faqTitle || "FAQs" + suffix, SEO.faqDescription];
+    if (a === "wishlist") return ["Your wishlist" + suffix];
+    if (a === "page") return [({ shipping: "Shipping & delivery", exchange: "Exchange policy", privacy: "Privacy policy" }[b] || "Page") + suffix];
+    return [def];
+  }
+
+  // ---------- Reviews (approved in the admin panel) ----------
+  const revOf = (slug) => REV.filter((r) => r.product === slug);
+  const avg = (rs) => (rs.length ? rs.reduce((t, r) => t + (+r.rating || 0), 0) / rs.length : 0);
+  const stars = (n, label = true) => `<span class="stars" ${label ? `aria-label="${n.toFixed(1)} out of 5 stars"` : 'aria-hidden="true"'}><span style="width:${(n / 5) * 100}%">★★★★★</span>★★★★★</span>`;
+
   let cart = load("titli-cart", []).filter((i) => P.some((p) => p.slug === i.slug));
   let wish = load("titli-wish", []).filter((s) => P.some((p) => p.slug === s));
   let coupon = load("titli-coupon", null);
@@ -34,13 +83,14 @@
 
   function card(p) {
     return `<article class="card">
-      <a href="#p/${esc(p.slug)}" class="card-img">${img(p)}${p.images && p.images[1] ? `<span class="alt">${img(p, 1)}</span>` : ""}</a>
+      <a href="/p/${esc(p.slug)}/" class="card-img">${img(p)}${p.images && p.images[1] ? `<span class="alt">${img(p, 1)}</span>` : ""}</a>
       ${onSale(p) ? `<span class="tag sale">-${off(p)}%</span>` : p.isNew ? `<span class="tag">New</span>` : ""}
       ${p.inStock === false ? `<span class="tag out">Sold out</span>` : ""}
       ${heart(p.slug)}
       <div class="card-body">
         <p class="cat">${esc(catOf(p.category)?.name || "")}${p.style ? " · " + esc(p.style) : ""}</p>
-        <h3><a href="#p/${esc(p.slug)}">${esc(p.title)}</a></h3>
+        <h3><a href="/p/${esc(p.slug)}/">${esc(p.title)}</a></h3>
+        ${revOf(p.slug).length ? `<p class="rate">${stars(avg(revOf(p.slug)))} <small>(${revOf(p.slug).length})</small></p>` : ""}
         <p class="price">${money(priceNow(p))}${onSale(p) ? ` <s>${money(p.price)}</s>` : ""}</p>
       </div>
     </article>`;
@@ -73,7 +123,7 @@
     <section class="band">
       <div class="row-head"><h2>Shop by category</h2></div>
       <div class="tiles">${CATS.map(
-        (c) => `<a class="tile" href="#shop/${esc(c.slug)}" style="background:${esc(c.color)}">
+        (c) => `<a class="tile" href="/shop/${esc(c.slug)}/" style="background:${esc(c.color)}">
           ${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : `<svg viewBox="0 0 40 32" aria-hidden="true"><use href="#wing"/></svg>`}
           <b>${esc(c.name)}</b><span>${P.filter((p) => p.category === c.slug).length} styles</span></a>`
       ).join("")}</div>
@@ -89,6 +139,7 @@
     </section>
 
     ${row("On sale", P.filter(onSale).slice(0, 10), "#shop/sale")}
+    ${REV.length ? `<section class="band"><div class="row-head"><h2>What our customers say</h2></div><div class="quotes">${REV.slice(0, 6).map((r) => { const p = P.find((x) => x.slug === r.product); return `<figure class="quote">${stars(+r.rating)}<blockquote>${esc(clip(r.text, 220))}</blockquote><figcaption><b>${esc(r.name)}</b>${r.city ? `, ${esc(r.city)}` : ""}${p ? ` · <a href="/p/${esc(p.slug)}/">${esc(p.title)}</a>` : ""}</figcaption></figure>`; }).join("")}</div></section>` : ""}
     ${faqBlock()}`;
   }
 
@@ -135,7 +186,7 @@
       opts.length ? `<label class="f"><span>${label}</span><select data-filter="${name}"><option value="">All</option>${opts.map((o) => `<option ${o === v ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` : "";
     return `
     <section class="band shop">
-      <nav class="crumbs"><a href="#">Home</a> / <span>${title}</span></nav>
+      <nav class="crumbs"><a href="/">Home</a> / <span>${title}</span></nav>
       <div class="shop-head"><h1>${title}</h1><span class="count">${shown.length} ${shown.length === 1 ? "product" : "products"}</span></div>
       ${group !== "all" && catOf(group) ? `<div class="chips">${catOf(group).styles.map((s) => `<button class="chip ${F.style === s ? "on" : ""}" data-style="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : ""}
       <div class="filters">
@@ -162,7 +213,7 @@
     const related = P.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 8);
     return `
     <section class="band pdp">
-      <nav class="crumbs"><a href="#">Home</a> / <a href="#shop/${esc(p.category)}">${esc(c?.name || "Shop")}</a> / <span>${esc(p.title)}</span></nav>
+      <nav class="crumbs"><a href="/">Home</a> / <a href="#shop/${esc(p.category)}">${esc(c?.name || "Shop")}</a> / <span>${esc(p.title)}</span></nav>
       <div class="pdp-grid">
         <div class="gallery">
           <div class="g-main" id="gMain">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.title)}">` : wingPh(c?.color)}</div>
@@ -171,6 +222,7 @@
         <div class="info">
           <p class="cat">${esc(c?.name || "")}${p.style ? " · " + esc(p.style) : ""}${p.fabric ? " · " + esc(p.fabric) : ""}</p>
           <h1>${esc(p.title)}</h1>
+          ${revOf(p.slug).length ? `<a class="rate" href="#" data-goreviews>${stars(avg(revOf(p.slug)))} <span>${avg(revOf(p.slug)).toFixed(1)} · ${revOf(p.slug).length} ${revOf(p.slug).length === 1 ? "review" : "reviews"}</span></a>` : ""}
           <p class="price big">${money(priceNow(p))}${onSale(p) ? ` <s>${money(p.price)}</s> <span class="save">Save ${off(p)}%</span>` : ""}</p>
           <div class="opt"><div class="opt-head"><b>Size</b><a href="#size-guide">Size guide</a></div>
             <div class="pills" data-group="size">${(p.sizes || []).map((s, i) => `<button class="pill ${i ? "" : "on"}" data-val="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
@@ -188,7 +240,28 @@
         </div>
       </div>
     </section>
+    ${reviewsBlock(p)}
     ${row("You may also like", related, `#shop/${esc(p.category)}`)}`;
+  }
+
+  function reviewsBlock(p) {
+    const rs = revOf(p.slug);
+    const a = avg(rs);
+    return `<section class="band narrow reviews" id="reviews">
+      <div class="row-head"><h2>Customer reviews</h2>${rs.length ? `<span class="rate">${stars(a)} <b>${a.toFixed(1)}</b> out of 5 · ${rs.length} ${rs.length === 1 ? "review" : "reviews"}</span>` : ""}</div>
+      ${rs.length ? rs.map((r) => `<article class="review">${stars(+r.rating)}<p>${esc(r.text).replace(/\n/g, "<br>")}</p><small><b>${esc(r.name)}</b>${r.city ? `, ${esc(r.city)}` : ""}${r.date ? ` · ${esc(String(r.date).slice(0, 10))}` : ""}</small></article>`).join("") : `<p class="fine">No reviews yet. Bought this? Be the first to review it.</p>`}
+      <details class="review-form"${rs.length ? "" : " open"}><summary class="btn ghost">Write a review</summary>
+        <form id="reviewForm" data-product="${esc(p.slug)}">
+          <fieldset class="star-pick"><legend>Your rating</legend>${[5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rating" value="${n}" id="r${n}" ${n === 5 ? "checked" : ""}><label for="r${n}" title="${n} stars">★</label>`).join("")}</fieldset>
+          <input name="name" placeholder="Your name" maxlength="40" required>
+          <input name="city" placeholder="City (optional)" maxlength="40">
+          <textarea name="text" placeholder="How was the fit, fabric and comfort?" rows="3" maxlength="1000" minlength="5" required></textarea>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn">Send review</button>
+          <p class="fine" id="reviewMsg" aria-live="polite">Reviews show on the site after we check them.</p>
+        </form>
+      </details>
+    </section>`;
   }
 
   function wishlist() {
@@ -243,8 +316,15 @@
   }
 
   // ---------- Router ----------
+  // Pages like /p/<product>/ and /shop/<category>/ are made by build.js for Google; they open the same view.
+  function fromPath() {
+    const m = location.pathname.match(/^\/(p|shop)\/([^/]+)\/?$/);
+    return m ? `${m[1]}/${decodeURIComponent(m[2])}` : "";
+  }
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = "";
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = location.hash.slice(1); }
+    if (!h) h = fromPath();
     const [a, b, c, d] = h.split("/");
     const v = $("#view");
     F = { style: "", fabric: "", size: "", max: 0, sort: F.sort };
@@ -259,7 +339,13 @@
     closeAll();
     window.scrollTo(0, 0);
     markMenu(a === "shop" ? b : "");
+    const [t, ds] = metaFor(a, b, c, d);
+    setMeta(t, ds);
+    if (routed++) pageView();
+    if (a === "p") { const p = P.find((x) => x.slug === b); if (p) track("view", { ids: [p.slug], value: priceNow(p) }); }
+    if (a === "shop" && c === "q" && d) track("search", { q: d });
   }
+  let routed = 0;
   window.addEventListener("hashchange", route);
 
   function markMenu(slug) {
@@ -333,6 +419,14 @@
     const t = e.target.closest("button, a");
     if (!t) return;
     const d = t.dataset;
+    const href = t.getAttribute("href") || "";
+    if (t.tagName === "A" && /^\/(p|shop)\/[^/]+\/$/.test(href) && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      location.hash = href.slice(1, -1);
+      return;
+    }
+    if (t.tagName === "A" && href === "/" && location.pathname === "/") { e.preventDefault(); history.pushState(null, "", "/"); route(); return; }
+    if (d.goreviews !== undefined) { e.preventDefault(); $("#reviews")?.scrollIntoView({ behavior: "smooth" }); }
     if (d.close !== undefined) closeAll();
     if (d.wish) {
       e.preventDefault();
@@ -344,6 +438,7 @@
         if (b.classList.contains("wish-wide")) b.textContent = saved ? "♥ Saved to wishlist" : "♡ Save to wishlist";
       });
       toast(saved ? "Saved to your wishlist" : "Removed from wishlist");
+      if (saved) track("wish", { ids: [d.wish] });
       if (location.hash === "#wishlist") route();
     }
     if (d.slide) $("#slides").children[d.slide].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
@@ -357,15 +452,16 @@
       const size = $('[data-group="size"] .on')?.dataset.val || "One size";
       const color = $('[data-group="color"] .on')?.dataset.val || "";
       const qty = +$("#pq").textContent;
+      track("add", { ids: [p.slug], value: priceNow(p) * qty });
       if (d.addp) { addToCart(p, size, color, qty); toast("Added to your bag ✓"); open("#cart"); }
-      else window.open(waLink(orderText([{ slug: p.slug, title: p.title, price: priceNow(p), size, color, qty }])), "_blank");
+      else track("order", { ids: [p.slug], value: priceNow(p) * qty }), window.open(waLink(orderText([{ slug: p.slug, title: p.title, price: priceNow(p), size, color, qty }])), "_blank");
     }
     if (d.inc) { cart[d.inc].qty++; keep("titli-cart", cart); drawCart(); }
     if (d.dec) { const i = cart[d.dec]; i.qty > 1 ? i.qty-- : cart.splice(d.dec, 1); keep("titli-cart", cart); drawCart(); }
     if (d.rm) { cart.splice(d.rm, 1); keep("titli-cart", cart); drawCart(); }
   });
   function rerenderShop() {
-    const [a, b, c, dd] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const [a, b, c, dd] = (decodeURIComponent(location.hash.slice(1)) || fromPath()).split("/");
     const y = window.scrollY;
     $("#view").innerHTML = shop(b || "all", c === "q" ? c : undefined, c === "q" ? dd : undefined);
     window.scrollTo(0, y);
@@ -379,7 +475,23 @@
   document.addEventListener("input", (e) => {
     if (e.target.dataset.filter === "max") $("#maxOut").textContent = money(e.target.value);
   });
-  document.addEventListener("submit", (e) => {
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id === "reviewForm") {
+      e.preventDefault();
+      const form = e.target, msg = $("#reviewMsg"), btn = form.querySelector("button");
+      const f = Object.fromEntries(new FormData(form));
+      const body = { ...f, product: form.dataset.product, rating: +f.rating };
+      btn.disabled = true; msg.textContent = "Sending...";
+      let okSent = false;
+      try { const r = await fetch("/api/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); okSent = r.ok; } catch {}
+      btn.disabled = false;
+      if (okSent) { form.reset(); msg.textContent = "Thank you! Your review will show here after we check it."; toast("Review sent ✓"); }
+      else {
+        const p = P.find((x) => x.slug === body.product);
+        msg.innerHTML = `Sorry, we could not save it right now. <a href="${waLink(`Review for "${p ? p.title : body.product}": ${"★".repeat(body.rating)}\n${body.text}\n- ${body.name}${body.city ? ", " + body.city : ""}`)}" target="_blank" rel="noopener">Send your review on WhatsApp</a> instead.`;
+      }
+      return;
+    }
     if (e.target.id === "calcForm") {
       e.preventDefault();
       const f = new FormData(e.target);
@@ -392,7 +504,7 @@
         : `Your size is about <b>${band}${cups[diff]}</b>. <a href="#shop/bras">Shop bras</a>`;
     }
   });
-  $("#cartBtn").onclick = () => open("#cart");
+  $("#cartBtn").onclick = () => { open("#cart"); if (cart.length) track("checkout", { ids: cart.map((i) => i.slug), value: totals().total }); };
   $("#menuBtn").onclick = () => open("#navDrawer");
   $("#overlay").onclick = closeAll;
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
@@ -411,6 +523,7 @@
   $("#orderForm").onsubmit = (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
+    track("order", { ids: cart.map((i) => i.slug), value: totals().total });
     window.open(waLink(orderText(cart, f)), "_blank");
     cart = []; coupon = null; keep("titli-cart", cart); keep("titli-coupon", null); drawCart(); closeAll();
     toast("Order sent to WhatsApp. Thank you!");
@@ -435,7 +548,6 @@
   $("#trustDays").textContent = `All cities, ${S.deliveryDays || "3 to 5 working days"}`;
   $("#waFloat").href = waLink("Hi Titli! I have a question.");
   $("#year").textContent = new Date().getFullYear();
-  document.title = `${S.name} | Bras, Panties, Nightwear & Lingerie in Pakistan`;
 
   drawWish(); drawCart(); route();
 })();

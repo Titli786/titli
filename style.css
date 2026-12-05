@@ -239,3 +239,31 @@ footer .fine { color: #e5bfc8; text-align: center; }
   .foot-grid { grid-template-columns: 1fr; }
   .wa-float { width: 50px; height: 50px; }
 }
+
+/* reviews */
+.stars { position: relative; display: inline-block; color: #e7cfd5; letter-spacing: 1px; line-height: 1; font-size: 1rem; white-space: nowrap; vertical-align: middle; }
+.stars > span { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #e0a43a; }
+.rate { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 0 0; font-size: .85rem; color: var(--muted); text-decoration: none; }
+.card .rate .stars { font-size: .85rem; }
+.info > .rate { margin: .5rem 0 0; }
+.reviews .row-head { flex-wrap: wrap; }
+.review { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; margin-bottom: .8rem; }
+.review p { margin: .5rem 0; }
+.review small { color: var(--muted); }
+.review-form { margin-top: 1rem; }
+.review-form summary { list-style: none; display: inline-flex; }
+.review-form summary::-webkit-details-marker { display: none; }
+.review-form form { display: grid; gap: .7rem; margin-top: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; }
+.review-form input, .review-form textarea { min-height: 46px; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 12px; font: 16px var(--sans); background: var(--cream); color: var(--ink); }
+.review-form .btn { justify-self: start; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.star-pick { border: 0; padding: 0; margin: 0; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .1rem; }
+.star-pick legend { float: left; width: 100%; font-size: .9rem; color: var(--muted); margin-bottom: .2rem; }
+.star-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-pick label { font-size: 2rem; line-height: 1; color: #e7cfd5; cursor: pointer; padding: 0 .1rem; }
+.star-pick input:checked ~ label, .star-pick label:hover, .star-pick label:hover ~ label { color: #e0a43a; }
+.star-pick input:focus-visible + label { outline: 2px solid var(--rose); border-radius: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.quote { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.3rem; }
+.quote blockquote { margin: .6rem 0; font: italic 500 1.2rem/1.4 var(--serif); color: var(--ink); }
+.quote figcaption { font-size: .85rem; color: var(--muted); }
