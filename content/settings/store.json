@@ -16,7 +16,7 @@
       "subtitle": "Soft cotton, gentle lace and breathable fabrics, chosen for everyday comfort.",
       "button": "Shop new arrivals",
       "link": "#shop/new",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1568441556126-f36ae0900180?w=1000&q=75&auto=format&fit=crop",
       "color": "#f8e6e9"
     },
     {
@@ -24,7 +24,7 @@
       "subtitle": "Delicate lace bras, sets and nightwear for your special days.",
       "button": "Shop bridal",
       "link": "#shop/bridal",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1620900128850-b12749d73093?w=1000&q=75&auto=format&fit=crop",
       "color": "#f3dfe8"
     },
     {
@@ -32,12 +32,16 @@
       "subtitle": "Satin, cotton and fleece nightwear for every season.",
       "button": "Shop nightwear",
       "link": "#shop/nightwear",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1768696082668-411638a55476?w=1000&q=75&auto=format&fit=crop",
       "color": "#e3efea"
     }
   ],
   "coupons": [
-    { "code": "WELCOME10", "percent": 10, "minOrder": 2000 }
+    {
+      "code": "WELCOME10",
+      "percent": 10,
+      "minOrder": 2000
+    }
   ],
   "shippingPolicy": "We deliver all over Pakistan in 3 to 5 working days. Delivery is Rs 200, and free on orders over Rs 3,000. Every order is packed in a plain parcel with nothing printed about what is inside. You pay cash when your parcel arrives.",
   "exchangePolicy": "For hygiene reasons, innerwear can be exchanged only if it is unused, unwashed, with tags attached, and in its original packing, within 7 days of delivery. Message us on WhatsApp with your order details and a photo to start an exchange. Sale items cannot be exchanged.",

@@ -1,16 +1,161 @@
 {
   "categories": [
-    { "name": "Bras", "slug": "bras", "color": "#f6d5d0", "image": "", "styles": ["Padded", "Non-Padded", "Push-Up", "T-Shirt", "Underwired", "Non-Wired", "Strapless", "Front Open", "Sports", "Bralette", "Minimizer", "Nursing", "Teen", "Plus Size"] },
-    { "name": "Panties", "slug": "panties", "color": "#fbe3c8", "image": "", "styles": ["Briefs", "High Waist", "Hipster", "Bikini", "Boy Shorts", "Thong", "Packs", "Period Panty"] },
-    { "name": "Bra & Panty Sets", "slug": "sets", "color": "#e7b6b6", "image": "", "styles": ["Padded", "Non-Padded", "Lace", "Bridal"] },
-    { "name": "Nightwear", "slug": "nightwear", "color": "#c9e4de", "image": "", "styles": ["PJ Sets", "Nighties", "Gown Sets", "Cami & Shorts", "Satin & Silk", "Winter Fleece"] },
-    { "name": "Lingerie", "slug": "lingerie", "color": "#e9c9d8", "image": "", "styles": ["Babydolls", "Bodysuits", "Slips", "Stockings"] },
-    { "name": "Shapewear", "slug": "shapewear", "color": "#ddd3e8", "image": "", "styles": ["Full Body", "Waist Shaper", "High Waist Shaping Panty", "Slimming Belt"] },
-    { "name": "Camisoles & Tops", "slug": "camisoles", "color": "#f2e6cf", "image": "", "styles": ["Camisoles", "Tank Tops", "T-Shirts"] },
-    { "name": "Activewear", "slug": "activewear", "color": "#cfe0f3", "image": "", "styles": ["Sports Bras", "Tights", "Tops"] },
-    { "name": "Maternity", "slug": "maternity", "color": "#f1dccf", "image": "", "styles": ["Nursing Bras", "Maternity Nightwear", "Nursing Pads"] },
-    { "name": "Bridal", "slug": "bridal", "color": "#f3dfe8", "image": "", "styles": ["Bridal Bras", "Bridal Sets", "Bridal Nightwear"] },
-    { "name": "Accessories", "slug": "accessories", "color": "#e8e1da", "image": "", "styles": ["Nipple Covers", "Breast Tape", "Bra Straps", "Scrunchies", "Gift Box"] }
+    {
+      "name": "Bras",
+      "slug": "bras",
+      "color": "#f6d5d0",
+      "image": "https://images.unsplash.com/photo-1620228681518-5f0e3e29940d?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Padded",
+        "Non-Padded",
+        "Push-Up",
+        "T-Shirt",
+        "Underwired",
+        "Non-Wired",
+        "Strapless",
+        "Front Open",
+        "Sports",
+        "Bralette",
+        "Minimizer",
+        "Nursing",
+        "Teen",
+        "Plus Size"
+      ]
+    },
+    {
+      "name": "Panties",
+      "slug": "panties",
+      "color": "#fbe3c8",
+      "image": "https://images.unsplash.com/photo-1645455368729-295a10e82d89?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Briefs",
+        "High Waist",
+        "Hipster",
+        "Bikini",
+        "Boy Shorts",
+        "Thong",
+        "Packs",
+        "Period Panty"
+      ]
+    },
+    {
+      "name": "Bra & Panty Sets",
+      "slug": "sets",
+      "color": "#e7b6b6",
+      "image": "https://images.unsplash.com/photo-1599836641623-a596a2c44abc?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Padded",
+        "Non-Padded",
+        "Lace",
+        "Bridal"
+      ]
+    },
+    {
+      "name": "Nightwear",
+      "slug": "nightwear",
+      "color": "#c9e4de",
+      "image": "https://images.unsplash.com/photo-1768696083097-600943ad9d05?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "PJ Sets",
+        "Nighties",
+        "Gown Sets",
+        "Cami & Shorts",
+        "Satin & Silk",
+        "Winter Fleece"
+      ]
+    },
+    {
+      "name": "Lingerie",
+      "slug": "lingerie",
+      "color": "#e9c9d8",
+      "image": "https://images.unsplash.com/photo-1584061606850-a57652a323a4?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Babydolls",
+        "Bodysuits",
+        "Slips",
+        "Stockings"
+      ]
+    },
+    {
+      "name": "Shapewear",
+      "slug": "shapewear",
+      "color": "#ddd3e8",
+      "image": "https://images.unsplash.com/photo-1619043599502-b078bb23e34f?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Full Body",
+        "Waist Shaper",
+        "High Waist Shaping Panty",
+        "Slimming Belt"
+      ]
+    },
+    {
+      "name": "Camisoles & Tops",
+      "slug": "camisoles",
+      "color": "#f2e6cf",
+      "image": "https://images.unsplash.com/photo-1525171254930-643fc658b64e?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Camisoles",
+        "Tank Tops",
+        "T-Shirts"
+      ]
+    },
+    {
+      "name": "Activewear",
+      "slug": "activewear",
+      "color": "#cfe0f3",
+      "image": "https://images.unsplash.com/photo-1595909315417-2edd382a56dc?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Sports Bras",
+        "Tights",
+        "Tops"
+      ]
+    },
+    {
+      "name": "Maternity",
+      "slug": "maternity",
+      "color": "#f1dccf",
+      "image": "https://images.unsplash.com/photo-1660250072186-b67df304a234?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Nursing Bras",
+        "Maternity Nightwear",
+        "Nursing Pads"
+      ]
+    },
+    {
+      "name": "Bridal",
+      "slug": "bridal",
+      "color": "#f3dfe8",
+      "image": "https://images.unsplash.com/photo-1620900128850-b12749d73093?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Bridal Bras",
+        "Bridal Sets",
+        "Bridal Nightwear"
+      ]
+    },
+    {
+      "name": "Accessories",
+      "slug": "accessories",
+      "color": "#e8e1da",
+      "image": "https://images.unsplash.com/photo-1630081757773-a87bffbdea5e?w=600&q=75&auto=format&fit=crop",
+      "styles": [
+        "Nipple Covers",
+        "Breast Tape",
+        "Bra Straps",
+        "Scrunchies",
+        "Gift Box"
+      ]
+    }
   ],
-  "fabrics": ["Cotton", "Lace", "Net", "Satin", "Silk", "Lycra", "Jersey", "Fleece", "Linen", "Silicone"]
+  "fabrics": [
+    "Cotton",
+    "Lace",
+    "Net",
+    "Satin",
+    "Silk",
+    "Lycra",
+    "Jersey",
+    "Fleece",
+    "Linen",
+    "Silicone"
+  ]
 }
