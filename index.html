@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titli | Soft Innerwear & Nightwear</title>
+  <meta name="description" content="Titli: soft, comfortable innerwear and nightwear for women. Discreet packing, Cash on Delivery across Pakistan. Order on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦋</text></svg>">
+</head>
+<body>
+  <div class="announce" id="announce">Cash on Delivery across Pakistan</div>
+
+  <header class="topbar">
+    <a href="#" class="logo" aria-label="Titli home">
+      <svg viewBox="0 0 40 32" class="logo-mark" aria-hidden="true"><use href="#wing"/></svg>
+      <span>Titli</span>
+    </a>
+    <nav class="menu">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#how">How to order</a>
+      <a href="#faq">Help</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Open bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">New season essentials</p>
+      <h1>Made to feel <em>light as a wing</em></h1>
+      <p class="lede">Soft cotton, gentle lace and breathable fabrics, chosen for everyday comfort. Packed discreetly and delivered to your door.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn">Shop the collection</a>
+        <a href="#how" class="btn ghost">How ordering works</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f6d9de" stop-opacity="0"/></radialGradient>
+          <linearGradient id="wingA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b6c2"/><stop offset="1" stop-color="#d9647f"/></linearGradient>
+          <linearGradient id="wingB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9d4c6"/><stop offset="1" stop-color="#e79a9f"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#e8b9c2" stroke-dasharray="2 7"/>
+        <g class="wing-l">
+          <path d="M198 200C160 120 80 90 70 140c-8 40 40 70 128 60Z" fill="url(#wingA)"/>
+          <path d="M198 206c-70 4-110 40-96 72 14 30 66 10 96-72Z" fill="url(#wingB)"/>
+          <path d="M190 196C160 140 110 118 92 140" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        </g>
+        <g class="wing-r">
+          <path d="M202 200c38-80 118-110 128-60 8 40-40 70-128 60Z" fill="url(#wingA)"/>
+          <path d="M202 206c70 4 110 40 96 72-14 30-66 10-96-72Z" fill="url(#wingB)"/>
+          <path d="M210 196c30-56 80-78 98-56" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        </g>
+        <rect x="196" y="168" width="8" height="84" rx="4" fill="#7a3346"/>
+        <path d="M198 170c-6-18-14-26-22-30M202 170c6-18 14-26 22-30" stroke="#7a3346" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div><b>Discreet packing</b><span>Plain parcel, no product names</span></div>
+    <div><b>Cash on Delivery</b><span>Pay when it arrives</span></div>
+    <div><b>Nationwide delivery</b><span>All cities in Pakistan</span></div>
+    <div><b>Size help</b><span>Ask us on WhatsApp</span></div>
+  </section>
+
+  <section id="collections" class="collections">
+    <h2>Shop by collection</h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <main id="shop" class="shop">
+    <h2>The collection</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <section id="how" class="how">
+    <h2>Ordering is simple</h2>
+    <ol class="steps">
+      <li><b>Choose</b><span>Pick your product, size and colour, then add it to your bag.</span></li>
+      <li><b>Your details</b><span>Open the bag and enter your name, phone and address.</span></li>
+      <li><b>Send on WhatsApp</b><span>Tap the button and your order arrives with us as a message.</span></li>
+      <li><b>Pay at your door</b><span>We confirm on WhatsApp, deliver, and you pay cash.</span></li>
+    </ol>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Help</h2>
+    <details><summary>Is the packing discreet?</summary><p>Yes. Every order goes in a plain parcel with nothing printed about what is inside.</p></details>
+    <details><summary>How much is delivery?</summary><p id="faqDelivery"></p></details>
+    <details><summary>How do I find my size?</summary><p>Send us a message on WhatsApp with your usual size and we will help you choose.</p></details>
+    <details><summary>Can I exchange an item?</summary><p>For hygiene reasons, items can be exchanged only if unopened and within 7 days of delivery.</p></details>
+  </section>
+
+  <footer>
+    <a href="#" class="logo small-logo"><svg viewBox="0 0 40 32" class="logo-mark" aria-hidden="true"><use href="#wing"/></svg><span>Titli</span></a>
+    <p><a id="footerWa" href="#">Message us on WhatsApp</a></p>
+    <p class="fine">&copy; <span id="year"></span> Titli. All rights reserved.</p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Your bag">
+    <div class="cart-head">
+      <h3>Your bag</h3>
+      <button id="closeCart" aria-label="Close bag">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-sum" id="cartSum"></div>
+    <form id="orderForm" class="order-form">
+      <input name="name" placeholder="Your name" autocomplete="name" required>
+      <input name="phone" placeholder="Phone number" inputmode="tel" autocomplete="tel" required>
+      <input name="city" placeholder="City" autocomplete="address-level2" required>
+      <textarea name="address" placeholder="Full address" rows="2" autocomplete="street-address" required></textarea>
+      <button type="submit" class="btn wa">Send order on WhatsApp</button>
+      <p class="fine">Cash on Delivery. We will confirm your order on WhatsApp.</p>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wing" viewBox="0 0 40 32">
+      <path d="M19 16C15 6 4 2 2 8c-1 5 5 9 17 8Zm2 0c4-10 15-14 17-8 1 5-5 9-17 8ZM19 17c-9 0-14 5-12 9s9 1 12-9Zm2 0c9 0 14 5 12 9s-9 1-12-9Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
