@@ -1,0 +1,24 @@
+{
+  "title": "High Waist Panty",
+  "category": "panties",
+  "style": "High Waist",
+  "fabric": "Cotton",
+  "price": 750,
+  "salePrice": 0,
+  "sizes": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+  ],
+  "colors": [
+    "Skin",
+    "Black"
+  ],
+  "images": [],
+  "description": "Full coverage with a high, smoothing waistband that stays in place.",
+  "isNew": true,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-01"
+}

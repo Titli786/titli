@@ -1,0 +1,23 @@
+{
+  "title": "Printed Cotton Nighty",
+  "category": "nightwear",
+  "style": "Nighties",
+  "fabric": "Cotton",
+  "price": 1800,
+  "salePrice": 0,
+  "sizes": [
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "Blue Print",
+    "Pink Print"
+  ],
+  "images": [],
+  "description": "A long, loose cotton nighty with short sleeves for warm nights.",
+  "isNew": false,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-05"
+}

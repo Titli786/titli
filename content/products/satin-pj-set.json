@@ -1,0 +1,25 @@
+{
+  "title": "Satin PJ Set",
+  "category": "nightwear",
+  "style": "PJ Sets",
+  "fabric": "Satin",
+  "price": 3200,
+  "salePrice": 2900,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "Maroon",
+    "Teal",
+    "Pink"
+  ],
+  "images": [],
+  "description": "A smooth satin shirt and pyjama set with piping detail. Cool and soft against the skin.",
+  "isNew": true,
+  "bestSeller": true,
+  "inStock": true,
+  "date": "2026-12-04"
+}

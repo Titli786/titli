@@ -1,0 +1,24 @@
+{
+  "title": "Cotton Briefs (Pack of 3)",
+  "category": "panties",
+  "style": "Packs",
+  "fabric": "Cotton",
+  "price": 1200,
+  "salePrice": 950,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+  ],
+  "colors": [
+    "Mixed"
+  ],
+  "images": [],
+  "description": "Three soft cotton briefs with full coverage and a gentle waistband.",
+  "isNew": false,
+  "bestSeller": true,
+  "inStock": true,
+  "date": "2026-12-05"
+}

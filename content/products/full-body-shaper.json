@@ -1,0 +1,25 @@
+{
+  "title": "Full Body Shaper",
+  "category": "shapewear",
+  "style": "Full Body",
+  "fabric": "Lycra",
+  "price": 2800,
+  "salePrice": 2400,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+  ],
+  "colors": [
+    "Skin",
+    "Black"
+  ],
+  "images": [],
+  "description": "Firm, smoothing control from bust to thigh. Breathable fabric for all-day wear.",
+  "isNew": false,
+  "bestSeller": true,
+  "inStock": true,
+  "date": "2026-12-03"
+}

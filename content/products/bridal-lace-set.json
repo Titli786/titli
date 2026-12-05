@@ -1,0 +1,24 @@
+{
+  "title": "Bridal Lace Set",
+  "category": "bridal",
+  "style": "Bridal Sets",
+  "fabric": "Lace",
+  "price": 3800,
+  "salePrice": 0,
+  "sizes": [
+    "32B",
+    "34B",
+    "36B"
+  ],
+  "colors": [
+    "Ivory",
+    "Red",
+    "Maroon"
+  ],
+  "images": [],
+  "description": "An embroidered lace bra and panty set made for wedding days, with a satin gift pouch.",
+  "isNew": true,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-03"
+}

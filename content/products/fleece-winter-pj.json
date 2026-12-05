@@ -1,0 +1,25 @@
+{
+  "title": "Fleece Winter PJ Set",
+  "category": "nightwear",
+  "style": "Winter Fleece",
+  "fabric": "Fleece",
+  "price": 3500,
+  "salePrice": 0,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "Grey",
+    "Maroon",
+    "Navy"
+  ],
+  "images": [],
+  "description": "Warm plush fleece top and trousers for cold winter nights.",
+  "isNew": true,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-01"
+}

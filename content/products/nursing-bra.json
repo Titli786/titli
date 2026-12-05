@@ -1,0 +1,25 @@
+{
+  "title": "Nursing Bra",
+  "category": "maternity",
+  "style": "Nursing Bras",
+  "fabric": "Cotton",
+  "price": 1700,
+  "salePrice": 0,
+  "sizes": [
+    "34B",
+    "36B",
+    "36C",
+    "38C",
+    "40C"
+  ],
+  "colors": [
+    "Skin",
+    "White"
+  ],
+  "images": [],
+  "description": "Easy one-hand clips, wire-free cups and soft cotton for new mothers.",
+  "isNew": false,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-05"
+}

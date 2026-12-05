@@ -1,0 +1,25 @@
+{
+  "title": "Viscose Camisole",
+  "category": "camisoles",
+  "style": "Camisoles",
+  "fabric": "Jersey",
+  "price": 900,
+  "salePrice": 0,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "White",
+    "Black",
+    "Skin"
+  ],
+  "images": [],
+  "description": "A soft stretchy camisole with thin straps, perfect as a layer under kurtas.",
+  "isNew": false,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-04"
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Lace Push-Up Bra",
+  "category": "bras",
+  "style": "Push-Up",
+  "fabric": "Lace",
+  "price": 2200,
+  "salePrice": 1850,
+  "sizes": [
+    "32B",
+    "34B",
+    "36B"
+  ],
+  "colors": [
+    "Maroon",
+    "Black",
+    "Red"
+  ],
+  "images": [],
+  "description": "Delicate lace over push-up cups with underwire for lift and support.",
+  "isNew": true,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-03"
+}

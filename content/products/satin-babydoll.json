@@ -1,0 +1,24 @@
+{
+  "title": "Satin Babydoll",
+  "category": "lingerie",
+  "style": "Babydolls",
+  "fabric": "Satin",
+  "price": 2100,
+  "salePrice": 0,
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "colors": [
+    "Black",
+    "Red",
+    "Champagne"
+  ],
+  "images": [],
+  "description": "A flowing satin babydoll with lace trim and adjustable straps.",
+  "isNew": false,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-02"
+}

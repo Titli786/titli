@@ -1,0 +1,25 @@
+{
+  "title": "Seamless Sports Bra",
+  "category": "activewear",
+  "style": "Sports Bras",
+  "fabric": "Lycra",
+  "price": 1400,
+  "salePrice": 0,
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "colors": [
+    "Black",
+    "Grey",
+    "Teal"
+  ],
+  "images": [],
+  "description": "Medium support, sweat-wicking stretch fabric and removable pads for workouts and walks.",
+  "isNew": false,
+  "bestSeller": false,
+  "inStock": true,
+  "date": "2026-12-04"
+}

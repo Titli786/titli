@@ -1,0 +1,26 @@
+{
+  "title": "Everyday Cotton Bra",
+  "category": "bras",
+  "style": "Non-Padded",
+  "fabric": "Cotton",
+  "price": 1500,
+  "salePrice": 1200,
+  "sizes": [
+    "32B",
+    "34B",
+    "36B",
+    "38B",
+    "40B"
+  ],
+  "colors": [
+    "Skin",
+    "Black",
+    "White"
+  ],
+  "images": [],
+  "description": "A soft, breathable cotton bra for all-day wear. Wire-free cups, wide side bands and adjustable straps.",
+  "isNew": true,
+  "bestSeller": true,
+  "inStock": true,
+  "date": "2026-12-01"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Lace Bra & Panty Set",
+  "category": "sets",
+  "style": "Lace",
+  "fabric": "Lace",
+  "price": 2600,
+  "salePrice": 2400,
+  "sizes": [
+    "32B",
+    "34B",
+    "36B",
+    "38B"
+  ],
+  "colors": [
+    "Red",
+    "Black",
+    "Navy"
+  ],
+  "images": [],
+  "description": "A matching lace set with lightly padded cups and a soft lace brief.",
+  "isNew": false,
+  "bestSeller": true,
+  "inStock": true,
+  "date": "2026-12-02"
+}

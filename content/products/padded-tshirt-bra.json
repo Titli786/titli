@@ -1,0 +1,26 @@
+{
+  "title": "Padded T-Shirt Bra",
+  "category": "bras",
+  "style": "T-Shirt",
+  "fabric": "Lycra",
+  "price": 1650,
+  "salePrice": 0,
+  "sizes": [
+    "32B",
+    "34B",
+    "34C",
+    "36C",
+    "38C"
+  ],
+  "colors": [
+    "Skin",
+    "Pink",
+    "Black"
+  ],
+  "images": [],
+  "description": "Smooth moulded cups that disappear under fitted clothes. Light padding for a natural shape.",
+  "isNew": false,
+  "bestSeller": true,
+  "inStock": true,
+  "date": "2026-12-02"
+}
